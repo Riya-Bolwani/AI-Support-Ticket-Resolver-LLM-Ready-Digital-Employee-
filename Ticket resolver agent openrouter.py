@@ -2,10 +2,7 @@ import streamlit as st
 from openai import OpenAI
 import json
 import os
-
-# ---------------------------------------------------------
 # SETUP: Configure OpenRouter (OpenAI-compatible API)
-# ---------------------------------------------------------
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
     api_key=os.environ.get("OPENROUTER_API_KEY"),
@@ -17,10 +14,7 @@ st.set_page_config(page_title="AI Support Agent", layout="centered")
 st.title("🤖 AI Support Ticket Resolver")
 st.write("Agentic AI Digital Employee — reasons about tickets and calls real actions")
 
-# ---------------------------------------------------------
 # STEP 1: Define "tools" (simulated backend actions)
-# ---------------------------------------------------------
-
 def check_account_status(username: str):
     return f"Account '{username}' status: Active. Last login: 2 days ago. No suspicious activity found."
 
@@ -44,9 +38,7 @@ TOOL_FUNCTIONS = {
     "route_to_department": route_to_department,
 }
 
-# ---------------------------------------------------------
 # STEP 2: Describe tools in OpenAI tool-schema format
-# ---------------------------------------------------------
 
 tools = [
     {
@@ -122,11 +114,7 @@ category it falls into (Technical, Account, Billing, Other), and call the ONE mo
 appropriate tool to take action. After the tool result comes back, write a short,
 empathetic 2-3 line response to the customer summarizing what was done, and suggest
 ONE smart follow-up question to gather more info if needed."""
-
-# ---------------------------------------------------------
 # STEP 3: Agent loop — Model decides, tool executes, model replies
-# ---------------------------------------------------------
-
 def run_agent(ticket_text):
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -170,12 +158,7 @@ def run_agent(ticket_text):
         final_text = msg.content
 
     return tool_used, tool_input, tool_result_text, final_text
-
-
-# ---------------------------------------------------------
 # STEP 4: Streamlit UI
-# ---------------------------------------------------------
-
 ticket = st.text_area("Enter Customer Support Ticket:")
 
 if st.button("Resolve issue") and ticket:
